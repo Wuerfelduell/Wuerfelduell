@@ -13652,6 +13652,8 @@ html[data-v28-rework="2"] :is(#prestigeShopScreen,.shop-vorschau) .shop-kaufen>.
 #prestigeShopScreen .shop-daily-angebot .prestige-item-name{font-size:clamp(13px,3.6vw,17px);overflow-wrap:anywhere}
 #prestigeShopScreen .shop-daily-angebot .shop-preisschild{width:min(96%,200px)}
 #prestigeShopScreen .shop-daily-angebot .shop-kaufen{padding:0 12px;font-size:12px}
+.shop-daily-seltenheit{display:inline-flex;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--seltenheit,#fff3d6);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.shop-daily-seltenheit .shop-kicker-plakette{width:18px;height:18px}
 .shop-daily-hinweis{margin-top:12px;text-align:center;font-size:11px;color:#c7d0dd}
 /* Vorschau eines Angriffseffekts: Fenster ueber dem Shop, die Effektleinwand
    des Kampf-Renderers wird waehrend der Vorschau ueber dieses Fenster gehoben. */
@@ -14173,3 +14175,28 @@ html[data-v28-rework="2"] body #setup .local-mode-card{
     letter-spacing:-.01em;
   }
 }
+
+/* ===== Kaeufe ueber Google Play (js/48-kaeufe.js) =====
+   Meldung im Reiter Waehrung: Gutschrift gruen, sonst wie der Shop-Hinweis. */
+#prestigeShopScreen .shop-kauf-meldung{margin:8px 0;font-weight:700}
+html[data-v28-rework="2"] body #prestigeShopScreen .shop-kauf-meldung[data-art="erfolg"]{
+  background:rgba(60,160,90,.16);
+  border-color:rgba(30,120,60,.6);
+  color:#14532d;
+}
+#prestigeShopScreen .shop-echtgeld[data-produkt] span{font-variant-numeric:tabular-nums}
+
+/* ===== Gratis-Kisten per Video (js/49-werbung.js) ===== */
+.werbung-gratis{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;margin:0 0 10px;padding:8px 10px;border-radius:12px;background:linear-gradient(180deg,#14275a,#0b1838);border:1px solid rgba(255,212,90,.55);color:#f5ead0}
+.werbung-gratis-bild{width:56px;height:56px;object-fit:contain}
+.werbung-gratis-text{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13px}
+.werbung-gratis-text strong{font-size:15px;color:#ffd45a}
+.werbung-gratis-text em{font-style:normal;color:#ffb3a0}
+.werbung-gratis-knopf{min-width:0;white-space:nowrap}
+@media (max-width:360px){.werbung-gratis{grid-template-columns:44px 1fr}.werbung-gratis-bild{width:44px;height:44px}.werbung-gratis-knopf{grid-column:1/-1}}
+#werbungZeitkiste{margin:8px 0}
+#werbungZeitkiste .werbung-gratis{grid-template-columns:56px 1fr}
+#werbungZeitkiste .werbung-gratis-knopf{grid-column:1/-1;width:100%}
+/* Zweite Chance: ueber Kampfdialogen, unter der Werbung selbst. */
+#wiederbelebungOverlay{z-index:12080}
+#wiederbelebungOverlay .wiederbelebung-panel p{margin:8px 0 12px;line-height:1.45}

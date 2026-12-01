@@ -7,8 +7,8 @@
      Dropchancen VOR dem Kauf einsehbar, der Schutzzaehler sichtbar. Kauf
      bucht ab, zieht (js/46-shop-daten.js) und oeffnet die Kiste
      (js/45-kistentest.js) mit dem echten Ergebnis.
-   - Waehrung: Guthaben und die Kern-Pakete als Vorschau. Der Kauf mit
-     Echtgeld ist nicht angebunden - die Knoepfe sind bewusst ohne Wirkung.
+   - Waehrung: Guthaben und die Kern-Pakete. In der Android-App kauft der
+     Knopf ueber Google Play (js/48-kaeufe.js); im Browser bleibt er gesperrt.
 
    Die Bilder der Pakete, Waehrungen und Plaketten kommen spaeter
    (Asset-Auftrag V3). Bis dahin stehen die vorhandenen SVG-Icons. */
@@ -31,10 +31,10 @@
   const PLAKETTE=seltenheit=>SHOPBILD(`rarity/rarity-${String(seltenheit).replace("_","-")}.webp`);
   const bildTag=(src,klasse)=>`<img class="${klasse}" src="${src}" alt="" draggable="false" aria-hidden="true">`;
   const PAKETE=[
-    {id:"kerne-1",name:"Eine Handvoll Kerne",menge:35},
-    {id:"kerne-2",name:"Beutel voller Kerne",menge:200},
-    {id:"kerne-3",name:"Schatulle voller Kerne",menge:500},
-    {id:"kerne-4",name:"Truhe voller Kerne",menge:1500}
+    {id:"kerne-1",produkt:"kerne_1",name:"Eine Handvoll Kerne",menge:35},
+    {id:"kerne-2",produkt:"kerne_2",name:"Beutel voller Kerne",menge:200},
+    {id:"kerne-3",produkt:"kerne_3",name:"Schatulle voller Kerne",menge:500},
+    {id:"kerne-4",produkt:"kerne_4",name:"Truhe voller Kerne",menge:1500}
   ];
 
   let tab="chests";
@@ -71,6 +71,11 @@
     trophies.appendChild(equipped);trophies.appendChild(list);
     tabs.after(trophies,chests,currency,daily);
     profilSelect()?.addEventListener("change",render);
+    // Preise, Kaufstand und Gutschriften aus js/48-kaeufe.js (laedt nach
+    // dieser Datei, deshalb erst hier beim ersten Aufbau).
+    window.WDKaeufe?.beobachte?.(()=>{if(!screen.classList.contains("hidden")) render();});
+    // Gratis-Kisten per Video (js/49-werbung.js).
+    window.WDWerbung?.beobachte?.(()=>{if(!screen.classList.contains("hidden")&&tab==="chests") render();});
   }
 
   /* ---------- Darstellung ---------- */
@@ -133,34 +138,60 @@
         ${offen?"":`<div class="shop-kiste-kauf">${knopf("marken",kiste.marken,"Duellmarken")}${knopf("kerne",kiste.kerne,"Würfelkerne")}</div>`}
       </div>`;
     }).join("");
-    box.innerHTML=`<div class="shop-kisten-kopf"><div class="shop-schutz">${icon("gameplay/shield.svg")}<span>${schutzText}</span></div>${hinweis?`<div class="shop-hinweis" role="status">${esc(hinweis)}</div>`:""}</div><div class="shop-kisten-grid">${karten}</div>`;
+    const gratis=window.WDWerbung?.karte?.("tag")||"";
+    box.innerHTML=`${gratis}<div class="shop-kisten-kopf"><div class="shop-schutz">${icon("gameplay/shield.svg")}<span>${schutzText}</span></div>${hinweis?`<div class="shop-hinweis" role="status">${esc(hinweis)}</div>`:""}</div><div class="shop-kisten-grid">${karten}</div>`;
     box.querySelectorAll("[data-chancen]").forEach(b=>b.onclick=()=>{const s=b.dataset.chancen;if(chancenOffen.has(s))chancenOffen.delete(s);else chancenOffen.add(s);render();});
     box.querySelectorAll("[data-kaufe]").forEach(b=>b.onclick=()=>kaufe(b.dataset.kaufe));
+    window.WDWerbung?.binde?.(box,"tag",profil,render);
+  }
+
+  // Kaufknopf je Paket: gesperrt ohne Google Play (Browser), wartend bis
+  // Play den Preis geliefert hat, sonst mit dem lokalisierten Play-Preis.
+  function paketKnopf(paket,p){
+    const K=window.WDKaeufe;
+    const gesperrt=text=>`<button type="button" class="prestige-item-action prestige-item-buy shop-kaufen shop-echtgeld" data-echtgeld="${paket.id}" aria-disabled="true" disabled>${artwork("gold")}${icon("gameplay/locked.svg")}<span>${esc(text)}</span></button>`;
+    if(!K?.verfuegbar()) return gesperrt(tr("Bald verfügbar"));
+    const preis=K.preis(paket.produkt);
+    if(!preis) return gesperrt(tr("Preis lädt …"));
+    const offen=K.laeuft();
+    const aktiv=p&&!offen;
+    return `<button type="button" class="prestige-item-action prestige-item-buy shop-kaufen shop-echtgeld" data-echtgeld="${paket.id}" data-produkt="${paket.produkt}" ${aktiv?"":"disabled"} aria-label="${esc(`${tr(paket.name)}: ${paket.menge} ${tr("Würfelkerne")} · ${preis}`)}">${artwork("gold")}<span>${esc(offen===paket.produkt?tr("Kauf läuft …"):preis)}</span></button>`;
   }
 
   function renderWaehrung(p){
     const box=screen.querySelector("#shopTabCurrency");
+    const K=window.WDKaeufe;
+    const m=K?.meldung?.();
+    const meldung=m?`<div class="shop-hinweis shop-kauf-meldung" data-art="${esc(m.art)}" role="status">${esc(m.text)}</div>`:"";
     const pakete=PAKETE.map(paket=>`<div class="shop-paket" data-paket="${paket.id}">
         <div class="prestige-item-kicker">${tr("Würfelkerne")}</div>
         <div class="shop-paket-bild">${bildTag(SHOPBILD(`packs/${paket.id}.webp`),"shop-paket-img")}</div>
         <div class="prestige-item-name">${tr(paket.name)}</div>
         <div class="shop-preisschild" aria-label="${esc(`${paket.menge} ${tr("Würfelkerne")}`)}">${bildTag(SHOPBILD("ribbons/price-plate.webp"),"shop-preisschild-bild")}${bildTag(SHOPBILD(WAEHRUNG_ICON.kerne),"shop-preisschild-icon")}<span class="shop-preisschild-text">${paket.menge}</span></div>
-        <div class="shop-kiste-kauf"><button type="button" class="prestige-item-action prestige-item-buy shop-kaufen shop-echtgeld" data-echtgeld="${paket.id}" aria-disabled="true">${artwork("gold")}${icon("gameplay/locked.svg")}<span>${tr("Bald verfügbar")}</span></button></div>
+        <div class="shop-kiste-kauf">${paketKnopf(paket,p)}</div>
       </div>`).join("");
     box.innerHTML=`<div class="shop-waehrung-info">
         <p class="shop-waehrung-zeile">${bildTag(SHOPBILD("currency/duellmarke-beauty.webp"),"shop-waehrung-beauty")}<span><strong>${tr("Duellmarken")}</strong> · ${tr("verdienst du in jedem lokalen Duell und in der Kampagne, später auch im zufälligen Online-Match gegen Fremde. Private Online-Tische geben keine Marken. Sie kaufen Common-, Rare- und Epic-Kisten.")}</span></p>
-        <p class="shop-waehrung-zeile">${bildTag(SHOPBILD("currency/wuerfelkern-beauty.webp"),"shop-waehrung-beauty")}<span><strong>${tr("Würfelkerne")}</strong> · ${tr("sind die Premium-Währung für Rare-, Epic- und Legendary-Kisten. Sie sind noch nicht sammelbar; der Kauf ist in Vorbereitung.")}</span></p>
+        <p class="shop-waehrung-zeile">${bildTag(SHOPBILD("currency/wuerfelkern-beauty.webp"),"shop-waehrung-beauty")}<span><strong>${tr("Würfelkerne")}</strong> · ${tr(K?.verfuegbar()?"sind die Premium-Währung für Rare-, Epic- und Legendary-Kisten. Du kaufst sie als Pakete über Google Play; sie gehen an das oben gewählte Profil und liegen im Spielstand auf diesem Gerät.":"sind die Premium-Währung für Rare-, Epic- und Legendary-Kisten. Sie sind noch nicht sammelbar; der Kauf ist in Vorbereitung.")}</span></p>
         <table class="shop-einnahmen"><tbody>${Object.entries(S.EINNAHMEN).map(([k,v])=>`<tr data-einnahme="${k}"><th>${tr(S.EINNAHME_NAMEN[k])}${(S.EINNAHME_BALD||[]).includes(k)?` <em class="shop-einnahme-bald">${tr("bald")}</em>`:""}</th><td>+${v}</td></tr>`).join("")}</tbody></table>
-      </div><div class="shop-kisten-grid shop-pakete">${pakete}</div>`;
-    // Bewusst ohne Wirkung: es gibt keine Zahlungsanbindung.
-    box.querySelectorAll("[data-echtgeld]").forEach(b=>b.onclick=e=>{e.preventDefault();});
+      </div>${meldung}<div class="shop-kisten-grid shop-pakete">${pakete}</div>`;
+    box.querySelectorAll("[data-echtgeld]").forEach(b=>b.onclick=e=>{
+      e.preventDefault();
+      if(!b.dataset.produkt||!K) return;
+      if(!p){hinweis="";K.meldungLeeren();box.querySelector(".shop-kauf-meldung")?.remove();return;}
+      K.kaufe(b.dataset.produkt,p.id);
+    });
   }
 
   /* ---------- Daily Shop (Attrappe, 17.09.) ----------
      Vier Angebote im 2x2-Raster nach dem Mockup der Lieferung: Titelplakette,
      Band mit der Restzeit bis Mitternacht, je Angebot Effektbild, Name,
      Preisschild und der gesperrte Goldknopf. Die Auswahl wechselt mit dem
-     Kalendertag (feste Rotation, kein Zufall), die Preise sind Platzhalter.
+     Kalendertag (feste Rotation, kein Zufall).
+     Preise (01.12.): jeder Effekt hat eine Seltenheit. Common bis Super Rare
+     kosten Duellmarken, nur Epic und Legendary kosten Wuerfelkerne. Jeden Tag
+     zwei Marken-Angebote, ein Epic und ein Legendary. Arc Shot ist der
+     Standard-Effekt und wird nicht verkauft.
      Kauf, Besitz und Rotation vom Server kommen spaeter; hier passiert
      beim Tippen nichts, wie bei den Kern-Paketen. Die Restzeit wird beim
      Aufbau einmal berechnet, nicht getickt: im Leerlauf keine DOM-Mutation. */
@@ -170,12 +201,34 @@
     missile:"missile-attack",thunderstrike:"blitzeinschlag",catattack:"katzenangriff",
     quantumleap:"quantensprung",cometshower:"kometenschauer",timefracture:"zeitbruch",mirrorstorm:"spiegelsturm",
     koenigsfall:"koenigsfall",dornenrequiem:"dornenrequiem",sternenschmiede:"sternenschmiede",himmelsrochen:"himmelsrochen"};
-  const DAILY_PREISE=[{waehrung:"marken",preis:450},{waehrung:"kerne",preis:25},{waehrung:"marken",preis:600},{waehrung:"kerne",preis:40}];
+  const DAILY_SELTENHEIT={
+    lightning:"common",flame:"common",venom:"common",blood:"common",
+    jackpot:"rare",void:"rare",confetti:"rare",frost:"rare",
+    rift:"super_rare",polygon:"super_rare",trigonbomb:"super_rare",missile:"super_rare",confettibomb:"super_rare",
+    crown:"epic",soulbreak:"epic",solarsplash:"epic",thunderstrike:"epic",catattack:"epic",quantumleap:"epic",cometshower:"epic",timefracture:"epic",
+    mirrorstorm:"legendary",koenigsfall:"legendary",dornenrequiem:"legendary",sternenschmiede:"legendary",himmelsrochen:"legendary"
+  };
+  // Marken-Preise gemessen an 40 Marken je Duellsieg und 250/600/1500 fuer
+  // die Kisten; Kern-Preise an den Paketen (35/200/500/1500) und 180 Kernen
+  // fuer die Legendary-Kiste, die nur 5 % Legendary verspricht.
+  const DAILY_PREIS=Object.freeze({
+    common:{waehrung:"marken",preis:300},
+    rare:{waehrung:"marken",preis:700},
+    super_rare:{waehrung:"marken",preis:1200},
+    epic:{waehrung:"kerne",preis:100},
+    legendary:{waehrung:"kerne",preis:240}
+  });
   function dailyAngebote(){
-    const keys=Object.keys(DAILY_BILD).filter(k=>typeof ATTACK_FX_STYLES!=="undefined"&&ATTACK_FX_STYLES[k]);
-    if(!keys.length) return [];
+    const da=k=>typeof ATTACK_FX_STYLES!=="undefined"&&ATTACK_FX_STYLES[k]&&DAILY_SELTENHEIT[k];
+    const keys=Object.keys(DAILY_BILD).filter(da);
+    const ausStufen=(...st)=>keys.filter(k=>st.includes(DAILY_SELTENHEIT[k]));
+    const niedrig=ausStufen("common","rare","super_rare"),epic=ausStufen("epic"),legendary=ausStufen("legendary");
     const heute=new Date(),tag=Math.floor(Date.UTC(heute.getFullYear(),heute.getMonth(),heute.getDate())/86400000);
-    return [0,1,2,3].map(i=>{const key=keys[(tag*4+i)%keys.length];return {key,name:ATTACK_FX_STYLES[key].name,...DAILY_PREISE[i]};});
+    const plaetze=[[niedrig,tag*2],[niedrig,tag*2+1],[epic,tag],[legendary,tag]];
+    return plaetze.filter(([pool])=>pool.length).map(([pool,n])=>{
+      const key=pool[n%pool.length],seltenheit=DAILY_SELTENHEIT[key];
+      return {key,name:ATTACK_FX_STYLES[key].name,seltenheit,...DAILY_PREIS[seltenheit]};
+    });
   }
   function dailyRestzeit(){
     const jetzt=new Date(),mitternacht=new Date(jetzt.getFullYear(),jetzt.getMonth(),jetzt.getDate()+1);
@@ -184,11 +237,12 @@
   }
   function renderDaily(p){
     const box=screen.querySelector("#shopTabDaily");
-    const angebote=dailyAngebote().map(a=>`<div class="shop-daily-angebot" data-daily="${a.key}">
+    const angebote=dailyAngebote().map(a=>`<div class="shop-daily-angebot" data-daily="${a.key}" data-seltenheit="${a.seltenheit}">
         <button type="button" class="shop-info-knopf" data-daily-info="${a.key}" aria-label="${esc(tr("Vorschau anzeigen"))}" title="${esc(tr("Vorschau"))}">i</button>
         <div class="shop-daily-bild">${bildTag(SHOPBILD(`daily/effects/attack-fx-${DAILY_BILD[a.key]}.webp`),"shop-daily-img")}</div>
         <div class="prestige-item-kicker">${tr("Angriffseffekt")}</div>
         <div class="prestige-item-name" translate="no">${esc(a.name)}</div>
+        <div class="shop-daily-seltenheit" style="--seltenheit:${S.SELTENHEIT_FARBEN[a.seltenheit]}">${bildTag(PLAKETTE(a.seltenheit),"shop-kicker-plakette")}<span>${esc(tr(S.SELTENHEIT_NAMEN[a.seltenheit]))}</span></div>
         <div class="shop-preisschild" aria-label="${esc(`${a.preis} ${tr(a.waehrung==="marken"?"Duellmarken":"Würfelkerne")}`)}">${bildTag(SHOPBILD("ribbons/price-plate.webp"),"shop-preisschild-bild")}${bildTag(SHOPBILD(WAEHRUNG_ICON[a.waehrung]),"shop-preisschild-icon")}<span class="shop-preisschild-text">${a.preis}</span></div>
         <div class="shop-kiste-kauf"><button type="button" class="prestige-item-action prestige-item-buy shop-kaufen shop-echtgeld" data-daily-kauf="${a.key}" aria-disabled="true">${artwork("gold")}${icon("gameplay/locked.svg")}<span>${tr("Bald verfügbar")}</span></button></div>
       </div>`).join("");

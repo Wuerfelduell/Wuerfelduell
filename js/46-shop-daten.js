@@ -2,8 +2,8 @@
    ------------------------------------------------------------------
    Aus der To-do "Waehrungs- und Kistensystem" (16.09.):
    - Duellmarken = normale Waehrung, Wuerfelkerne = Premium-Waehrung.
-     Kerne sind vorerst NICHT sammelbar (kein Verdienstweg, kein Kauf);
-     nur die Testumgebung kann sie buchen.
+     Kerne gibt es nur als Paket ueber Google Play (js/48-kaeufe.js);
+     ein Verdienstweg im Spiel ist nicht vorgesehen.
    - Aus jeder Kiste kommt genau ein Wuerfeldesign, gezogen nach der
      Chancentabelle unten. Legendary bleibt auch bei der besten Kiste bei
      hoechstens 5 %.
