@@ -14,7 +14,7 @@ const server=createServer((req,res)=>{try{const file=path.join(root,decodeURICom
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({executablePath:process.env.WD_CHROMIUM||(fs.existsSync('/opt/pw-browsers/chromium')?'/opt/pw-browsers/chromium':undefined),args:['--no-sandbox']});
 const NAMES=['WWWWWWWWWWWW','Alexandra Kl','Ömer-Çağlarß'];
-const MENU=['menuPlayBtn','menuOnlineBtn','menuCampaignBtn','menuTutorialBtn','menuProfilesBtn','menuAccountBtn','menuAchievementsBtn','menuPrestigeShopBtn','menuStatsBtn','menuSettingsBtn','menuRulesBtn','menuChangelogBtn'];
+const MENU=['menuPlayBtn','menuCampaignBtn','menuTutorialBtn','menuProfilesBtn','menuAchievementsBtn','menuPrestigeShopBtn','menuStatsBtn','menuSettingsBtn','menuRulesBtn','menuChangelogBtn'];
 const findings=[];const add=(w,where,what)=>{const k=`${w} | ${where} | ${what}`;if(!findings.includes(k))findings.push(k);};
 
 // Sichtbare Mängel im aktuellen Zustand

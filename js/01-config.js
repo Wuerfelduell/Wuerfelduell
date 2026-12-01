@@ -4,8 +4,8 @@
   function localModeRules(){return LOCAL_MODES[localModeId]||LOCAL_MODES.classic;}
   let ENGINE_LOKALES_DUELL=true;
 
-  const GAME_VERSION="28.15.1";
-  // Längster erlaubter Spielername (Profil, Konto, Online); Supabase prüft denselben Wert.
+  const GAME_VERSION="28.16.0";
+  // Längster erlaubter Spielername (Profile).
   const PLAYER_NAME_MAX=12;
   // Gemeinsamer Bild-Cache-Schluessel; identisch mit den Bild-URLs in HTML und CSS.
   const ASSET_REV="28.12.48";
@@ -42,7 +42,7 @@
     machine:{name:"Machine",desc:"Würfle zuerst fünf 6er im Basiswurf und danach im ersten Angriffswurf fünf 5er.",rewardDice:"chrome"},
     laser_guided:{name:"Laser Guided",desc:"Triff im allerersten Angriffswurf mit allen fünf Würfeln exakt die Zielzahl.",rewardDice:"storm"},
     technically_a_win:{name:"Technically A Win",desc:"Gewinne eine Runde, ohne selbst auch nur 1 Schaden verursacht zu haben."},
-    party_crasher:{name:"Party Crasher",desc:"Gewinne ein Online-Match mit vier Spielern.",rewardDice:"circuit"},
+    party_crasher:{name:"Party Crasher",desc:"Gewinne ein lokales Match gegen drei andere Spieler (ohne Bots).",rewardDice:"circuit"},
     straight:{name:"Straight",desc:"Locke in einem Basiszug gleichzeitig genau die Zahlen 1, 2, 3, 4 und 5 ein."},
     backstab:{name:"Backstab",desc:"Verursache mit einer einzigen Counterattack mindestens 15 tatsächlichen Schaden.",rewardFx:"venom"},
     momentum_mori:{name:"Momentum Mori",desc:"Erreiche mit Momentum eine Angriffserie von 5 aufeinanderfolgenden eigenen Angriffen.",rewardFx:"lightning"},

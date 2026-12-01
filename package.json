@@ -1,7 +1,7 @@
 {
   "name": "wuerfelduell",
   "private": true,
-  "version": "28.15.1",
+  "version": "28.16.0",
   "type": "module",
   "scripts": {
     "build": "npm run build:styles",

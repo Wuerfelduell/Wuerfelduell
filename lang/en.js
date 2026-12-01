@@ -337,7 +337,7 @@ window.WD_LANG_PACKS.en = {
     "Würfle zuerst fünf 6er im Basiswurf und danach im ersten Angriffswurf fünf 5er.":"First roll five 6s in the base roll, then five 5s on the first attack roll.",
     "Triff im allerersten Angriffswurf mit allen fünf Würfeln exakt die Zielzahl.":"Hit the exact target number with all five dice on the very first attack roll.",
     "Gewinne eine Runde, ohne selbst auch nur 1 Schaden verursacht zu haben.":"Win a round without dealing even 1 damage yourself.",
-    "Gewinne ein Online-Match mit vier Spielern.":"Win a four-player online match.",
+    "Gewinne ein lokales Match gegen drei andere Spieler (ohne Bots).":"Win a local match against three other players (no bots).",
     "Locke in einem Basiszug gleichzeitig genau die Zahlen 1, 2, 3, 4 und 5 ein.":"In one base turn, lock exactly the numbers 1, 2, 3, 4 and 5 at the same time.",
     "Verursache mit einer einzigen Counterattack mindestens 15 tatsächlichen Schaden.":"Deal at least 15 actual damage with a single Counterattack.",
     "Erreiche mit Momentum eine Angriffserie von 5 aufeinanderfolgenden eigenen Angriffen.":"Reach a streak of 5 consecutive attacks with Momentum.",

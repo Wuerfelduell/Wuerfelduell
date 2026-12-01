@@ -561,5 +561,7 @@
     if((rs.sixes||0)>=15) unlockAchievementForPlayer(winnerIndex,"six_storm");
     if((rs.damage||0)===0) unlockAchievementForPlayer(winnerIndex,"technically_a_win");
     if((rs.highStakesLosses||0)>=3) unlockAchievementForPlayer(winnerIndex,"house_always_wins");
-    if(String(gameContext?.mode||"").startsWith("online") && players.length===4) unlockAchievementForPlayer(winnerIndex,"party_crasher");
+    // Store-Fassung ohne Online-Modus: Party Crasher gibt es für einen Sieg am
+    // lokalen Tisch gegen drei andere Menschen (keine Bots, keine Kampagne).
+    if(players.length===4 && players.every(x=>!x?.botLevel||x.botLevel==="human") && !campaignMode && !(typeof duoCampaignMode!=="undefined"&&duoCampaignMode) && !(typeof trioCampaignMode!=="undefined"&&trioCampaignMode)) unlockAchievementForPlayer(winnerIndex,"party_crasher");
   }

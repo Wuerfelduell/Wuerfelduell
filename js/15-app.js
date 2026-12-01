@@ -118,7 +118,6 @@
     game.classList.add("hidden");
     hideFrontScreens();
     screen.classList.remove("hidden");
-    if(screen===statsScreen)window.WDOnlineStats?.view?.open();
     window.scrollTo?.(0,0);
     const contained =
       screen===abilitiesScreen ||
@@ -173,8 +172,6 @@
   campaignStartBtn.onclick=startCampaignEncounter;
   campaignProfilesBtn.onclick=()=>openProfileManagement("campaign");
   $("menuProfilesBtn").onclick=()=>openProfileManagement("menu");
-  $("menuAccountBtn").onclick=()=>{window.WDCloudAccount?.open?.(openFrontScreen);};
-  $("accountBackBtn").onclick=openMainMenu;
   $("menuAchievementsBtn").onclick=()=>{resetAchievementsUi();renderAchievements();openFrontScreen(achievementsScreen);};
   $("menuPrestigeShopBtn").onclick=()=>{renderPrestigeShop();openFrontScreen(prestigeShopScreen);};
   prestigeShopBackBtn.onclick=openMainMenu;

@@ -5,6 +5,10 @@
   if (!pack) return;
 
   Object.assign(pack.exact, {
+    "Store-Fassung für Google Play: Das Spiel läuft komplett offline, ohne Konto und ohne Server; Fortschritt, Profile und Statistiken bleiben auf dem Gerät": "Google Play edition: the game runs fully offline, with no account and no server; progress, profiles and statistics stay on the device",
+    "Online-Modus, Account-Seite und globale Fähigkeitsstatistik sind in dieser Fassung nicht enthalten": "Online mode, the account page and the global ability statistics are not part of this edition",
+    "Testumgebung, Kistentest und der Entwicklermodus sind entfernt; Kisten im Shop öffnen sich wie bisher": "Test Lab, chest test and developer mode have been removed; chests in the shop open as before",
+    "Party Crasher gibt es jetzt für einen Sieg im lokalen Match gegen drei andere Spieler ohne Bots": "Party Crasher is now earned by winning a local match against three other players without bots",
     "Ergebnisfenster: Lange Namen passen jetzt in die Siegerzeile und in die Match Awards, „Nächste Runde“ bleibt einzeilig, und der Achievement-Hinweis verdeckt das Ergebnis nicht mehr": "Results window: long names now fit the winner line and the Match Awards, “Next round” stays on one line, and the achievement notice no longer covers the result",
     "Alle Fenster mit Goldrahmen zeigen ihre Überschrift mittig im Kopfband, darunter Kampflog, Infos, Rundenende und die Würfelfenster; bisher wurde sie oft oben abgeschnitten": "Every gold-framed window now centres its label in the header band, including battle log, info, round end and the dice windows; it was often cut off at the top",
     "Schmale Telefone (320 px): Spielvorbereitung, Duo- und Trio-Kampagne zeigen ihre Auswahlfelder lesbar, „ist dran“ bleibt im Kampf sichtbar, Titel und Spielerprofile stehen in einer Zeile, der Verlassen-Dialog passt in seinen Rahmen": "Narrow phones (320 px): game setup, duo and trio campaign show readable selection fields, “is up” stays visible in battle, titles and player profiles fit on one line, the leave dialog fits its frame",
