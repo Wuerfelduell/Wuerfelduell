@@ -410,12 +410,5 @@
   // Im Shop schliesst Escape nicht: das Ergebnis soll gesehen werden.
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay&&!overlay.classList.contains("hidden")&&auftrag.modus==="test")schliesse();});
 
-  const testKnopf=document.getElementById("menuKistenTestBtn");
-  if(testKnopf) testKnopf.addEventListener("click",()=>{
-    document.getElementById("tutorialHubModal")?.classList.add("hidden");
-    oeffneFlaeche({modus:"test"});
-  });
-
   window.WDKiste=Object.freeze({oeffne:oeffneFlaeche,schliesse,stufen:[...STUFEN]});
-  window.WDKistentest=Object.freeze({open:()=>oeffneFlaeche({modus:"test"}),close:schliesse,stufen:[...STUFEN]});
 })();

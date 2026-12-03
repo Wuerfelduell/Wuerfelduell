@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" class="wd-booting">
 <head>
-  <meta name="wd-build" content="28.15.0" />
+  <meta name="wd-build" content="28.16.0" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#e8f2f6" />
@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=28.12.48" />
   <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=28.12.48" />
-  <title>DiceDuel · V28.15.0</title>
+  <title>DiceDuel · V28.16.0</title>
   <link rel="preload" as="image" href="assets/ui/v28/bg-main-palace.webp?v=28.12.48">
   <style>
     html.wd-booting,body.wd-booting{overflow:hidden!important;overscroll-behavior:none}
@@ -26,7 +26,7 @@
     #wdBootGate.is-done{opacity:0;pointer-events:none;transition:opacity .35s ease}
     body.wd-booting>#wdBootGate~*{pointer-events:none!important}
   </style>
-  <link rel="stylesheet" href="css/app.css?v=28.15.0" />
+  <link rel="stylesheet" href="css/app.css?v=28.16.0" />
 </head>
 <body class="wd-booting">
 <div id="wdBootGate" role="progressbar" aria-busy="true" aria-label="DiceDuel wird geladen">
@@ -156,34 +156,6 @@
   </div>
 </div>
 
-<div id="tutorialHubModal" class="utility-overlay hidden">
-  <div class="utility-panel test-lab-hub">
-    <div class="utility-kicker">Training</div>
-    <div class="utility-title">Was willst du starten?</div>
-    <div class="utility-text">Das normale Tutorial erklärt die Grundregeln. Die Testumgebung ist unser Spiel-Labor und beeinflusst keinerlei Fortschritt.</div>
-    <div class="utility-actions test-lab-hub-actions">
-      <button id="tutorialHubStartBtn" class="good">🎓 Tutorial starten</button>
-      <button id="tutorialHubLabBtn" class="purple">🧪 Testumgebung</button>
-      <button id="menuKistenTestBtn" class="purple">🎁 Kistentest</button>
-      <button id="tutorialHubCancelBtn" class="secondary">Abbrechen</button>
-    </div>
-  </div>
-</div>
-
-<div id="testLabAbilityModal" class="utility-overlay hidden">
-  <div class="utility-panel test-lab-panel">
-    <div class="utility-kicker">🧪 Testumgebung</div>
-    <div class="utility-title">Wähle 2 Fähigkeiten</div>
-    <div class="utility-text">Du startest mit 25 HP und zwei frei gewählten Fähigkeiten. Der leichte Bot hat keine Fähigkeit und 100 HP. In dieser Partie würfeln alle Würfel ausschließlich 5 oder 6.</div>
-    <div id="testLabAbilityCounter" class="test-lab-counter">0 / 2 gewählt</div>
-    <div id="testLabAbilityGrid" class="test-lab-ability-grid"></div>
-    <div class="utility-actions">
-      <button id="testLabStartBtn" class="good" disabled>🔥 Test starten</button>
-      <button id="testLabBackBtn" class="secondary">Zurück</button>
-    </div>
-  </div>
-</div>
-
 <!-- Kampflog und Infos: ein Blatt für beide, der Inhalt wird beim Öffnen
      frisch aus #log bzw. aus den Zugzeilen gelesen. -->
 <div id="battleSheetOverlay" class="utility-overlay hidden">
@@ -231,11 +203,9 @@
     </div>
     <div class="menu-actions">
       <button id="menuPlayBtn" class="menu-play"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/play.svg?v=28.12.48" alt="" aria-hidden="true"></span><span class="menu-primary-label">Spielen</span></button>
-      <button id="menuOnlineBtn" class="menu-online"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/online.svg?v=28.12.48" alt="" aria-hidden="true"></span><span class="menu-primary-label">Online</span></button>
       <button id="menuCampaignBtn" class="menu-campaign"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/campaign.svg?v=28.12.48" alt="" aria-hidden="true"></span><span class="menu-primary-label">Kampagne</span></button>
       <button id="menuTutorialBtn" class="menu-tutorial"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/tutorial.svg?v=28.12.48" alt="" aria-hidden="true"></span><span class="menu-primary-label">Tutorial</span></button>
       <button id="menuProfilesBtn" class="menu-profile"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/profile.svg?v=28.12.48" alt="" aria-hidden="true"></span> Profile</button>
-      <button id="menuAccountBtn" class="menu-account"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/account.svg?v=28.12.48" alt="" aria-hidden="true"></span> Account</button>
       <button id="menuAchievementsBtn" class="menu-achievements"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/achievements.svg?v=28.12.48" alt="" aria-hidden="true"></span> Achievements</button>
       <button id="menuPrestigeShopBtn" class="menu-prestige"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/trophy-shop.svg?v=28.12.48" alt="" aria-hidden="true"></span> Shop</button>
       <button id="menuStatsBtn"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/statistics.svg?v=28.12.48" alt="" aria-hidden="true"></span> Statistiken</button>
@@ -243,90 +213,11 @@
       <button id="menuRulesBtn"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/rules.svg?v=28.12.48" alt="" aria-hidden="true"></span> Regeln</button>
       <button id="menuChangelogBtn"><span class="menu-icon" data-v28-icon-ready="1"><img class="v28-menu-icon" src="assets/ui/v28/svg/menu/changelog.svg?v=28.12.48" alt="" aria-hidden="true"></span> Changelog</button>
     </div>
-    <div class="version-footer">DICEDUEL · VERSION 28.15.0</div>
+    <div class="version-footer">DICEDUEL · VERSION 28.16.0</div>
   </section>
 
 
-  <section id="accountScreen" class="card screen-card hidden">
-    <div class="screen-topbar"><button id="accountBackBtn">←</button><h2 class="screen-title">Account</h2></div>
-    <div class="screen-subtitle">Konto und Cloud-Speicherstand. Ohne Anmeldung bleibt dein Fortschritt lokal auf diesem Gerät.</div>
-    <div class="cloud-account-shell">
-      <div id="cloudBackendStatus" class="cloud-status-card"><strong>Verbindung</strong><span>Lokal · Cloud-Speicherstand nicht verfügbar</span></div>
 
-      <div class="cloud-card">
-        <div class="cloud-card-title">Globale Fähigkeitsstatistik</div>
-        <p>Dein angemeldetes Konto ist das Hauptkonto. Lokale Gastprofile zählen mit; veröffentlicht werden nur zusammengefasste Fähigkeitswerte.</p>
-        <p id="onlineStatsStatus" role="status">Für globale Fähigkeitsstatistik bitte mit einem Hauptkonto anmelden.</p>
-        <div id="onlineStatsRejected" hidden><span id="onlineStatsRejectedCount">0</span> <span>Meldungen abgewiesen</span> <button id="onlineStatsDiscard" type="button">Abgewiesene verwerfen</button></div>
-        <button id="onlineStatsRetry" class="secondary">Statistik erneut übertragen</button>
-      </div>
-      <div id="cloudLoggedOut" class="cloud-account-grid">
-        <div class="cloud-card">
-          <div class="cloud-card-title">Account erstellen</div>
-          <label>Anzeigename<input id="cloudRegisterName" maxlength="12" autocomplete="nickname" placeholder="Dice Goblin"></label>
-          <label>E-Mail<input id="cloudRegisterEmail" type="email" autocomplete="email" placeholder="name@example.com"></label>
-          <label>Passwort<input id="cloudRegisterPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Mindestens 8 Zeichen"></label>
-          <button id="cloudRegisterBtn" class="good">Lokalen Test-Account erstellen</button>
-        </div>
-        <div class="cloud-card">
-          <div class="cloud-card-title">Login</div>
-          <label>E-Mail<input id="cloudLoginEmail" type="email" autocomplete="email" placeholder="name@example.com"></label>
-          <label>Passwort<input id="cloudLoginPassword" type="password" minlength="8" autocomplete="current-password" placeholder="Passwort"></label>
-          <button id="cloudLoginBtn" class="purple">Lokaler Test-Login</button>
-        </div>
-      </div>
-
-      <div id="cloudLoggedIn" class="cloud-card hidden">
-        <div class="cloud-account-head"><div><small>Angemeldet als</small><strong id="cloudAccountIdentity">–</strong></div><button id="cloudLogoutBtn" class="secondary">Logout</button></div>
-        <div class="cloud-save-compare">
-          <div class="cloud-save-box"><small>LOCAL SAVE</small><strong id="cloudLocalTime">–</strong><span id="cloudLocalMeta">–</span></div>
-          <div class="cloud-save-arrow">⇄</div>
-          <div class="cloud-save-box"><small>CLOUD SAVE</small><strong id="cloudRemoteTime">Noch keiner</strong><span id="cloudRemoteMeta">–</span></div>
-        </div>
-        <div class="cloud-sync-actions"><button id="cloudUploadBtn" class="good">Local → Cloud</button><button id="cloudDownloadBtn" class="gold">Cloud → Local</button></div>
-        <div id="cloudSyncHint" class="cloud-sync-hint">Ohne Serververbindung bleibt dieser lokale Test-Account aktiv.</div>
-      </div>
-      <div id="cloudAccountMessage" class="cloud-account-message hidden"></div>
-    </div>
-  </section>
-
-  <section id="onlineScreen" class="card screen-card hidden">
-    <div class="screen-topbar"><button id="onlineBackBtn">←</button><h2 class="screen-title">Online <span class="online-beta-badge">BETA</span></h2></div>
-    <div class="screen-subtitle">2–4 Spieler mit privaten Raumcodes. Matchstart, Kampf und Wiederverbinden bleiben auf allen Geräten synchron.</div>
-    <div class="online-shell">
-      <div class="online-connection"><span id="onlineStatusDot" class="online-status-dot" data-state="pending"></span><span id="onlineStatus">Verbindung wird vorbereitet …</span></div>
-      <div id="onlineNotice" class="online-notice hidden"></div>
-
-      <div id="onlineHome">
-        <div class="online-card">
-          <div class="online-card-title">Profil wählen</div>
-          <div class="online-card-sub">Dein lokales DiceDuel-Profil liefert Name, Battletag, Würfeldesign und Profilkosmetik. Sitzplätze werden online nicht abgefragt.</div>
-          <label>Profil<select id="onlineProfileSelect"></select></label>
-        </div>
-        <div class="online-card">
-          <div class="online-card-title">Online-Lobby</div>
-          <div class="online-card-sub">Erstelle einen Raum für 2–4 Spieler oder tritt mit einem 6-stelligen Code bei.</div>
-          <label class="online-size-label">Lobbygröße<select id="onlineMaxPlayersSelect"><option value="2">2 Spieler</option><option value="3">3 Spieler</option><option value="4">4 Spieler</option></select></label>
-          <label class="online-mode-label">Modus <select id="onlineModeSelect"><option value="classic">Classic · 25 HP</option><option value="endurance50">Endurance · 50 HP</option><option value="overload75">Overload · 75 HP</option></select></label>
-      <button id="onlineCreateBtn" class="good" style="width:100%;margin-top:10px" disabled>＋ Raum erstellen</button>
-          <div class="online-divider">oder</div>
-          <div class="online-join-row"><input id="onlineJoinCode" maxlength="6" inputmode="text" autocomplete="off" placeholder="ABC123"><button id="onlineJoinBtn" class="gold" disabled>Beitreten</button></div>
-        </div>
-      </div>
-
-      <div id="onlineLobby" class="hidden">
-        <div class="online-card">
-          <div class="online-room-head">
-            <div><div class="online-room-kicker">Raumcode</div><div id="onlineRoomCode" class="online-room-code">------</div><div id="onlineLobbyState" class="online-room-state"></div></div>
-            <button id="onlineCopyCodeBtn" class="online-copy">Code kopieren</button>
-          </div>
-          <div id="onlinePlayerList" class="online-player-list"></div>
-          <div id="onlineLobbyHint" class="online-lobby-hint"></div>
-          <div class="online-actions"><button id="onlineReadyBtn" class="good">Bereit</button><button id="onlineLeaveBtn" class="secondary">Lobby verlassen</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
 
   <section id="campaignScreen" class="card screen-card campaign-hub hidden">
@@ -471,24 +362,6 @@
     <div id="profileStatsList"></div>
     <div class="stats-section-title stats-section-abilities">Fähigkeiten</div>
     <div id="abilityStatsList" class="ability-stats-table"></div>
-    <section id="globalStatsSection" hidden>
-      <h3 class="stats-section-title">Globale Fähigkeitsstatistik</h3>
-      <p id="globalStatsMeta" class="small"></p>
-      <div class="global-stats-filters">
-        <div class="global-stats-toggles">
-          <label><input type="checkbox" id="globalStatsVersions"> <span>Alle Versionen</span></label>
-          <label><input type="checkbox" id="globalStatsBots"> <span>Bots einbeziehen</span></label>
-        </div>
-        <div class="global-stats-selects">
-          <label><span>Quelle</span><select id="globalStatsSource"><option value="both">Beide</option><option value="local">Lokal</option><option value="online">Online</option></select></label>
-          <label><span>Modus</span><select id="globalStatsMode"><option value="all">Alle Modi</option><option value="duel">Duell-Modi</option><option value="campaign">Kampagne</option><option value="boss">Boss Rush</option></select></label>
-          <label><span>Sortierung</span><select id="globalStatsSort"><option value="rate">Winrate</option><option value="uses">Einsätze</option></select></label>
-          <button id="globalStatsRefresh" type="button">Aktualisieren</button>
-        </div>
-      </div>
-      <p id="globalStatsState" role="status"></p>
-      <div id="globalStatsList" class="ability-stats-table"></div>
-    </section>
   </section>
 
   <section id="settingsScreen" class="card screen-card hidden">
@@ -535,6 +408,8 @@
     <div class="screen-topbar"><button class="menuBackBtn">←</button><h2 class="screen-title">Changelog</h2></div>
     <div class="screen-subtitle">Die großen Versionssprünge, ohne jeden Mini-Hotfix.</div>
     <div class="screen-scroll-body">
+    <div class="changelog-entry"><div class="changelog-version">V28.16.0</div><ul><li>Store-Fassung für Google Play: Das Spiel läuft komplett offline, ohne Konto und ohne Server; Fortschritt, Profile und Statistiken bleiben auf dem Gerät</li><li>Online-Modus, Account-Seite und globale Fähigkeitsstatistik sind in dieser Fassung nicht enthalten</li><li>Testumgebung, Kistentest und der Entwicklermodus sind entfernt; Kisten im Shop öffnen sich wie bisher</li><li>Party Crasher gibt es jetzt für einen Sieg im lokalen Match gegen drei andere Spieler ohne Bots</li></ul></div>
+    <div class="changelog-entry"><div class="changelog-version">V28.15.1</div><ul><li>Ergebnisfenster: Lange Namen passen jetzt in die Siegerzeile und in die Match Awards, „Nächste Runde“ bleibt einzeilig, und der Achievement-Hinweis verdeckt das Ergebnis nicht mehr</li><li>Alle Fenster mit Goldrahmen zeigen ihre Überschrift mittig im Kopfband, darunter Kampflog, Infos, Rundenende und die Würfelfenster; bisher wurde sie oft oben abgeschnitten</li><li>Schmale Telefone (320 px): Spielvorbereitung, Duo- und Trio-Kampagne zeigen ihre Auswahlfelder lesbar, „ist dran“ bleibt im Kampf sichtbar, Titel und Spielerprofile stehen in einer Zeile, der Verlassen-Dialog passt in seinen Rahmen</li><li>Kampagnen-Auswahl am PC, Account-Seite, Welt-Banner, Shop-Hinweise, Fähigkeitenstatistik und der Musik-Schalter in den Einstellungen sauber ausgerichtet</li></ul></div>
     <div class="changelog-entry"><div class="changelog-version">V28.15.0</div><ul><li>Lokale Duelle in Classic mit drei bis sechs Spielern sowie in Endurance und Overload berechnet jetzt ebenfalls der gemeinsame Reducer; Mayhem, Classic mit sieben oder acht Spielern, Kampagne, Tutorial, Testumgebung und Online bleiben im bisherigen Browserpfad</li><li>Regelkorrektur in der Duell-Engine: Ein verweigertes Perfect 25 beendet die Momentum-Serie wie im bisherigen Browserpfad; vorher erhielten Folgeangriffe zu viel Bonusschaden</li><li>Vorbereitung für serverseitige Online-Kämpfe: Die Duell-Engine läuft auch in der Supabase Edge Function, die Datenbank hält Seed und Zufallsfortschritt privat; Online-Matches laufen weiterhin über den Host, bis Migration und Funktion eingespielt sind</li></ul></div>
     <div class="changelog-entry"><div class="changelog-version">V28.14.24</div><ul><li>Spielernamen sind jetzt höchstens 12 Zeichen lang (Profil, Konto, Online); längere Namen werden gekürzt, die Supabase-Migration dazu liegt bei</li><li>Match Awards gehörten bisher immer zum ersten Kampf einer Sitzung: Jedes spätere Ergebnisfenster zeigte dessen Namen und Werte; sie werden jetzt je Match neu ermittelt</li><li>Duo- und Trio-Kampagne: Helden stehen immer links und Gegner rechts, auch wenn ein Team kleiner ist; gegen einen Einzelboss rutschte der dritte Held bisher in die Gegnerspalte</li><li>Gegenangriff: Ein Bot-Verteidiger konnte direkt nach dem letzten Wurf noch einmal würfeln, was einen Skriptfehler auslösen konnte</li><li>Wiederholte Encounter in einer abgeschlossenen Welt melden nicht mehr jedes Mal „Kampagne geschafft“ oder „Welt geschafft“, sondern nur noch beim Abschluss</li><li>Trio „Threefold Verdict“: Das Pflicht-Loadout ist vorausgewählt und gesperrt, statt den Start-Knopf ohne sichtbaren Grund zu sperren</li><li>Neue Prüfstände: Kampagnen-UI-Durchlauf (alle 255 Level in Solo, Duo und Trio starten und von Bots ausspielen lassen) und Namenslängen-Messung</li></ul></div>
     <div class="changelog-entry"><div class="changelog-version">V28.14.23</div><ul><li>Menübildschirme vereinheitlicht: gleicher Innenabstand, gleiche Kopfzeile mit Titel-Icon, überall derselbe Zurück-Pfeil (auch in den Kampagnen) und sichtbarer Untertitel</li><li>Account und Online: Kartenüberschriften und Feldbeschriftungen wieder lesbar, BETA-Abzeichen in voller Größe, keine Technikbegriffe mehr in den Spielertexten</li><li>Kartenüberschriften in Regeln, Einstellungen, Account, Online, Changelog und Fähigkeiten einheitlich in Titelschrift; keine hellen Rechtecke mehr hinter den Goldrahmen</li><li>Welt-Banner der Kampagnen spaltenbreit mit Weltname und Fortschritt in einer Zeile; Fähigkeitskarten bleiben in der Spalte, XP-Plaketten der Bossfelder mittig, lange Profilnamen brechen in der Mastery-Leiste um</li><li>Auswahlfelder ohne eigenes Icon zeigen keinen zweiten Pfeil mehr; die Kampagnen-Auswahl trägt ihr Label im Kopfbanner wie der Training-Dialog</li></ul></div>
@@ -848,33 +723,6 @@
   </div>
 
 
-  <div id="abilityMasteryLabModal" class="hidden" aria-hidden="true">
-    <div class="ability-mastery-lab-shell">
-      <div class="ability-mastery-lab-topbar">
-        <div>
-          <div class="ability-mastery-lab-kicker">TESTUMGEBUNG · VISUAL PROTOTYPE</div>
-          <div class="ability-mastery-lab-title">🧬 Ability Mastery</div>
-        </div>
-        <button type="button" id="abilityMasteryLabClose">✕</button>
-      </div>
-
-      <div class="ability-mastery-lab-meta">
-        <span>Nur Layout</span>
-        <span>L1 300 · L2 500 · Fusion/Keystone 1000 XP</span>
-        <span>Fusionen nur Platzhalter · nichts wird gespeichert</span>
-      </div>
-
-      <div class="ability-mastery-lab-viewport">
-        <div id="abilityMasteryLabTree" class="ability-mastery-lab-tree"></div>
-      </div>
-
-      <div class="ability-mastery-lab-legend">
-        <span><i class="aml-dot aml-dot-l1"></i> Level 1 · 300</span>
-        <span><i class="aml-dot aml-dot-l2"></i> Level 2 · 500</span>
-        <span><i class="aml-dot aml-dot-fusion"></i> Fusion · 1000</span>
-      </div>
-    </div>
-  </div>
 
   <section id="game" class="hidden">
     <div class="card">
@@ -942,11 +790,9 @@
       <div id="roundStandings" class="round-scoreboard"></div>
       <div class="round-stats-title">Runden-Stats</div>
       <div id="roundStatsBox" class="round-stats-grid"></div>
-      <div id="onlinePostMatchStatus" class="round-note hidden"></div>
       <div class="controls">
         <button id="nextRoundPrepBtn" class="gold">🎲 Nächste Runde</button>
         <button id="restartBtn" class="secondary">Neue Partie</button>
-        <button id="onlineMainMenuBtn" class="secondary hidden">🏠 Hauptmenü</button>
       </div>
     </div>
   </div>
@@ -967,74 +813,60 @@
      vorher zuletzt (Module sind implizit deferred), und mit defer auf den
      klassischen Scripts wuerde ein haengender CDN-Fetch sonst alles danach
      blockieren. -->
-<script defer src="lang/de.js?v=28.15.0"></script>
-<script defer src="lang/en.js?v=28.15.0"></script>
-<script defer src="lang/en-campaign.js?v=28.15.0"></script>
-<script defer src="lang/en-changelog.js?v=28.15.0"></script>
-<script defer src="js/00-i18n.js?v=28.15.0"></script>
-<script defer src="js/engine/01-rng.js?v=28.15.0"></script>
-<script defer src="js/engine/02-definitions.js?v=28.15.0"></script>
-<script defer src="js/engine/03-state.js?v=28.15.0"></script>
-<script defer src="js/engine/04-rules.js?v=28.15.0"></script>
-<script defer src="js/engine/05-reduce.js?v=28.15.0"></script>
-<script defer src="js/engine/06-adapter.js?v=28.15.0"></script>
-<script defer src="js/01-config.js?v=28.15.0"></script>
-<script defer src="js/backend-config.js?v=28.15.0"></script>
-<script defer src="js/40-backend-config.js?v=28.15.0"></script>
-<script defer src="js/41-supabase-core.js?v=28.15.0"></script>
-<script defer src="js/02-campaign-solo-data.js?v=28.15.0"></script>
-<script defer src="js/03-campaign-duo-data.js?v=28.15.0"></script>
-<script defer src="js/03b-campaign-trio-data.js?v=28.15.0"></script>
-<script defer src="js/03c-campaign-endgame-data.js?v=28.15.0"></script>
-<script defer src="js/03d-endgame-mechanics.js?v=28.15.0"></script>
-<script defer src="js/04-save.js?v=28.15.0"></script>
-<script defer src="js/05-game-data-state.js?v=28.15.0"></script>
-<script defer src="js/06-campaign.js?v=28.15.0"></script>
-<script defer src="js/07-tutorial.js?v=28.15.0"></script>
-<script defer src="js/08-profiles-stats.js?v=28.15.0"></script>
-<script defer src="js/09-battle-stats.js?v=28.15.0"></script>
-<script defer src="js/10-bots.js?v=28.15.0"></script>
-<script defer src="js/11-setup.js?v=28.15.0"></script>
-<script defer src="js/12-battle-ui.js?v=28.15.0"></script>
-<script defer src="js/13-battle-actions.js?v=28.15.0"></script>
-<script defer src="js/14-round-flow.js?v=28.15.0"></script>
-<script defer src="js/15-app.js?v=28.15.0"></script>
-<script defer src="js/16-audio.js?v=28.15.0"></script>
-<script defer src="js/18-attack-fx.js?v=28.15.0"></script>
-<script defer src="js/17-online-bridge.js?v=28.15.0"></script>
-<script defer src="js/19-build-integrity.js?v=28.15.0"></script>
-<script defer src="js/20-v276.js?v=28.15.0"></script>
-<script defer src="js/21-test-lab.js?v=28.15.0"></script>
-<script defer src="js/23-mastery.js?v=28.15.0"></script>
-<script defer src="js/24-ability-mastery-lab.js?v=28.15.0"></script>
-<script defer src="js/25-cloud-account.js?v=28.15.0"></script>
-<script defer src="js/42-supabase-account.js?v=28.15.0"></script>
-<script defer src="js/43-supabase-battle.js?v=28.15.0"></script>
-<script defer src="js/26-v28-ui.js?v=28.15.0"></script>
-<script defer src="js/27-v28-asset-polish.js?v=28.15.0"></script>
-<script defer src="js/28-v28-ui-rework.js?v=28.15.0"></script>
-<script defer src="js/29-v28-ui-phase1.js?v=28.15.0"></script>
-<script defer src="js/30-v28-ui-phase2.js?v=28.15.0"></script>
-<script defer src="js/31-v28-ui-phase4.js?v=28.15.0"></script>
-<script defer src="js/32-v28-ui-phase5.js?v=28.15.0"></script>
-<script defer src="js/33-v28-ui-phase6.js?v=28.15.0"></script>
-<script defer src="js/34-v28-ui-phase8.js?v=28.15.0"></script>
-<script defer src="js/36-emoji-sprite-pass.js?v=28.15.0"></script>
-<script defer src="js/37-duo-boss-rush.js?v=28.15.0"></script>
-<script defer src="js/39-campaign-world-themes.js?v=28.15.0"></script>
-<script defer src="js/44-trio-boss-rush.js?v=28.15.0"></script>
-<script defer src="js/45-kistentest.js?v=28.15.0"></script>
-<script defer src="js/46-shop-daten.js?v=28.15.0"></script>
-<script defer src="js/47-shop.js?v=28.15.0"></script>
-<script defer src="js/online-stats/01-contract.js?v=28.15.0"></script>
-<script defer src="js/online-stats/02-outbox.js?v=28.15.0"></script>
-<script defer src="js/online-stats/03-sync.js?v=28.15.0"></script>
-<script defer src="js/online-stats/04-collector.js?v=28.15.0"></script>
-<script defer src="js/online-stats/05-game.js?v=28.15.0"></script>
-<script defer src="js/online-stats/06-view.js?v=28.15.0"></script>
-<script defer src="js/35-boot-gate.js?v=28.15.0"></script>
-<script defer src="js/38-sw-register.js?v=28.15.0"></script>
+<script defer src="lang/de.js?v=28.16.0"></script>
+<script defer src="lang/en.js?v=28.16.0"></script>
+<script defer src="lang/en-campaign.js?v=28.16.0"></script>
+<script defer src="lang/en-changelog.js?v=28.16.0"></script>
+<script defer src="js/00-i18n.js?v=28.16.0"></script>
+<script defer src="js/engine/01-rng.js?v=28.16.0"></script>
+<script defer src="js/engine/02-definitions.js?v=28.16.0"></script>
+<script defer src="js/engine/03-state.js?v=28.16.0"></script>
+<script defer src="js/engine/04-rules.js?v=28.16.0"></script>
+<script defer src="js/engine/05-reduce.js?v=28.16.0"></script>
+<script defer src="js/engine/06-adapter.js?v=28.16.0"></script>
+<script defer src="js/01-config.js?v=28.16.0"></script>
+<script defer src="js/02-campaign-solo-data.js?v=28.16.0"></script>
+<script defer src="js/03-campaign-duo-data.js?v=28.16.0"></script>
+<script defer src="js/03b-campaign-trio-data.js?v=28.16.0"></script>
+<script defer src="js/03c-campaign-endgame-data.js?v=28.16.0"></script>
+<script defer src="js/03d-endgame-mechanics.js?v=28.16.0"></script>
+<script defer src="js/04-save.js?v=28.16.0"></script>
+<script defer src="js/05-game-data-state.js?v=28.16.0"></script>
+<script defer src="js/06-campaign.js?v=28.16.0"></script>
+<script defer src="js/07-tutorial.js?v=28.16.0"></script>
+<script defer src="js/08-profiles-stats.js?v=28.16.0"></script>
+<script defer src="js/09-battle-stats.js?v=28.16.0"></script>
+<script defer src="js/10-bots.js?v=28.16.0"></script>
+<script defer src="js/11-setup.js?v=28.16.0"></script>
+<script defer src="js/12-battle-ui.js?v=28.16.0"></script>
+<script defer src="js/13-battle-actions.js?v=28.16.0"></script>
+<script defer src="js/14-round-flow.js?v=28.16.0"></script>
+<script defer src="js/15-app.js?v=28.16.0"></script>
+<script defer src="js/16-audio.js?v=28.16.0"></script>
+<script defer src="js/18-attack-fx.js?v=28.16.0"></script>
+<script defer src="js/19-build-integrity.js?v=28.16.0"></script>
+<script defer src="js/20-v276.js?v=28.16.0"></script>
+<script defer src="js/23-mastery.js?v=28.16.0"></script>
+<script defer src="js/26-v28-ui.js?v=28.16.0"></script>
+<script defer src="js/27-v28-asset-polish.js?v=28.16.0"></script>
+<script defer src="js/28-v28-ui-rework.js?v=28.16.0"></script>
+<script defer src="js/29-v28-ui-phase1.js?v=28.16.0"></script>
+<script defer src="js/30-v28-ui-phase2.js?v=28.16.0"></script>
+<script defer src="js/31-v28-ui-phase4.js?v=28.16.0"></script>
+<script defer src="js/32-v28-ui-phase5.js?v=28.16.0"></script>
+<script defer src="js/33-v28-ui-phase6.js?v=28.16.0"></script>
+<script defer src="js/34-v28-ui-phase8.js?v=28.16.0"></script>
+<script defer src="js/36-emoji-sprite-pass.js?v=28.16.0"></script>
+<script defer src="js/37-duo-boss-rush.js?v=28.16.0"></script>
+<script defer src="js/39-campaign-world-themes.js?v=28.16.0"></script>
+<script defer src="js/44-trio-boss-rush.js?v=28.16.0"></script>
+<script defer src="js/45-kiste.js?v=28.16.0"></script>
+<script defer src="js/46-shop-daten.js?v=28.16.0"></script>
+<script defer src="js/47-shop.js?v=28.16.0"></script>
+<script defer src="js/48-kaeufe.js?v=28.16.0"></script>
+<script defer src="js/49-werbung.js?v=28.16.0"></script>
+<script defer src="js/35-boot-gate.js?v=28.16.0"></script>
+<script defer src="js/38-sw-register.js?v=28.16.0"></script>
 <!-- Modul zuletzt: der konfigurierbare Online-Transport laedt extern. -->
-<script type="module" src="js/online/01-online.js?v=28.15.0"></script>
 </body>
 </html>

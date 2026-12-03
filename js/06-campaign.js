@@ -1433,6 +1433,8 @@
       const winningTeam=!heroAlive?"enemy":"hero";
       window.WDOnlineStats?.game?.finish?.(players.map((p,i)=>p.campaignTeam===winningTeam?i:null).filter(i=>i!=null));
     }
+    // Zweite Chance per Video (js/49-werbung.js), einmal pro Kampf.
+    if(!heroAlive&&enemyAlive&&!roundWinnerHandled&&window.WDWerbung?.wiederbelebungAnbieten?.()) return true;
     if(trioCampaignMode){
       if(!heroAlive) return finishTrioCampaignEncounter(false);
       if(!enemyAlive) return finishTrioCampaignEncounter(true);

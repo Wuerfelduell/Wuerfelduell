@@ -441,7 +441,7 @@
     achievementToastBusy=true;
     const {profile,achievement}=achievementToastQueue.shift();
     const rewardParts=[];if(achievement.rewardDice)rewardParts.push(`${uiIcon("gameplay/dice.svg")} ${escapeHtml(DICE_DESIGNS[achievement.rewardDice]?.name||achievement.rewardDice)}`);if(achievement.rewardFx)rewardParts.push(`${uiIcon("gameplay/attack.svg")} ${escapeHtml(ATTACK_FX_STYLES[achievement.rewardFx]?.name||achievement.rewardFx)}`);const reward=rewardParts.length?`<div class="achievement-toast-reward">${rewardParts.join(" · ")} freigeschaltet!</div>`:"";
-    achievementToastLayer.innerHTML=`<div class="achievement-toast"><div class="achievement-toast-kicker">ACHIEVEMENT UNLOCKED</div><div class="achievement-toast-title">${uiIcon("gameplay/trophy.svg")} ${escapeHtml(achievement.name)}</div><div class="achievement-toast-profile">${escapeHtml(profile.name)} <span class="battle-tag">#${escapeHtml(profile.tagNumber)}</span></div>${reward}</div>`;
+    achievementToastLayer.innerHTML=`<div class="achievement-toast"><div class="achievement-toast-kicker">ACHIEVEMENT FREIGESCHALTET</div><div class="achievement-toast-title">${uiIcon("gameplay/trophy.svg")} ${escapeHtml(achievement.name)}</div><div class="achievement-toast-profile">${escapeHtml(profile.name)} <span class="battle-tag">#${escapeHtml(profile.tagNumber)}</span></div>${reward}</div>`;
     setTimeout(()=>{achievementToastLayer.innerHTML="";achievementToastBusy=false;showNextAchievementToast();},3250);
   }
 
@@ -561,5 +561,7 @@
     if((rs.sixes||0)>=15) unlockAchievementForPlayer(winnerIndex,"six_storm");
     if((rs.damage||0)===0) unlockAchievementForPlayer(winnerIndex,"technically_a_win");
     if((rs.highStakesLosses||0)>=3) unlockAchievementForPlayer(winnerIndex,"house_always_wins");
-    if(String(gameContext?.mode||"").startsWith("online") && players.length===4) unlockAchievementForPlayer(winnerIndex,"party_crasher");
+    // Store-Fassung ohne Online-Modus: Party Crasher gibt es für einen Sieg am
+    // lokalen Tisch gegen drei andere Menschen (keine Bots, keine Kampagne).
+    if(players.length===4 && players.every(x=>!x?.botLevel||x.botLevel==="human") && !campaignMode && !(typeof duoCampaignMode!=="undefined"&&duoCampaignMode) && !(typeof trioCampaignMode!=="undefined"&&trioCampaignMode)) unlockAchievementForPlayer(winnerIndex,"party_crasher");
   }

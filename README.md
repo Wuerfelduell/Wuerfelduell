@@ -1,6 +1,8 @@
-## 🎲DiceDuel🎲
+# DiceDuel – Web-Testversion
 
-Backend setup: [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md)
+Dieser Branch enthält nur die Web-Dateien der Store-Fassung aus dem privaten
+Repo Wuerfelduell/Diceduel (`app/src/main/assets/game`), damit sie über
+GitHub Pages im Browser getestet werden kann. Käufe und Werbung sind im
+Browser gesperrt; sie laufen nur in der Android-App.
 
-<!--
-**Wuerfelduell/Wuerfelduell** is a ✨ _special_ ✨ repository because its a game nobody has ever done before...
+Das Archiv mit Online-Modus, Supabase und Prüfständen ist `main` (V28.15.0).
